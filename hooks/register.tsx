@@ -1,7 +1,7 @@
 import type { EngineInterface, Register } from 'claude-code'
 
 import { makeLook } from './look'
-import { DEFAULT_VARIANT, PALETTES, resolveVariant } from './palettes'
+import { DEFAULT_VARIANT, PALETTES, parseArgs, resolveVariant } from './palettes'
 import { makeScene } from './scene'
 
 async function settings($: EngineInterface): Promise<{ variant: string; isAnimated: boolean }> {
@@ -28,7 +28,7 @@ async function apply($: EngineInterface): Promise<string> {
 }
 
 const HELP = [
-  'Usage: /dracula <variant> | animation on|off',
+  'Usage: /dracula [variant] [animation on|off], e.g. /dracula alucard on',
   `Variants: ${Object.keys(PALETTES).join(', ')}`,
 ].join('\n')
 
@@ -37,7 +37,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'dracula',
       description: 'Switch Dracula variant, or turn the animated backdrop on or off',
-      argumentHint: '<variant> | animation on|off',
+      argumentHint: '[variant] [animation on|off]',
     })
     await apply($)
 
@@ -54,24 +54,24 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'dracula' }, async ($, e) => {
-    const args = e.args.trim().toLowerCase()
-    const animation = /^animations?\s*(on|off)?$/.exec(args)
+    const args = parseArgs(e.args)
 
-    if (animation !== null) {
-      const { isAnimated } = await settings($)
-      // Bare `/dracula animation` toggles.
-      await $.store.set('animation', animation[1] === undefined ? !isAnimated : animation[1] === 'on')
-    } else if (args !== '') {
-      const variant = resolveVariant(args)
+    if (args.variant !== undefined) {
+      const variant = resolveVariant(args.variant)
 
       if (variant === undefined) {
-        return { text: `No Dracula variant named "${args}".\n${HELP}` }
+        return { text: `No Dracula variant named "${args.variant}".\n${HELP}` }
       }
       await $.store.set('variant', variant)
     }
+
+    if (args.animation !== undefined) {
+      const { isAnimated } = await settings($)
+      await $.store.set('animation', args.animation === 'toggle' ? !isAnimated : args.animation === 'on')
+    }
     const now = await apply($)
 
-    return { text: args === '' ? `Now: ${now}\n${HELP}` : `Now: ${now}` }
+    return { text: e.args.trim() === '' ? `Now: ${now}\n${HELP}` : `Now: ${now}` }
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {

@@ -30,6 +30,7 @@ Full instructions, including the desktop app, are in [INSTALL.md](./INSTALL.md).
 /dracula alucard          switch variant
 /dracula animation on     moon, twinkling stars and drifting bats behind the chat
 /dracula animation off    plain background (the default)
+/dracula alucard on       both at once, in any order
 ```
 
 Your choice is remembered across sessions.

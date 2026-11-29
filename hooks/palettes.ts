@@ -54,3 +54,23 @@ export function resolveVariant(text: string): string | undefined {
 
   return id in PALETTES ? id : undefined
 }
+
+/**
+ * Reads what follows `/dracula`: a variant, an animation switch, or both in any
+ * order. `dracula on`, `alucard animated` and `animation off` all work, and a
+ * bare `animation` toggles.
+ */
+export function parseArgs(text: string): { variant?: string; animation?: 'on' | 'off' | 'toggle' } {
+  const words = text.trim().toLowerCase().split(/\s+/).filter(word => word !== '')
+  const rest = words.filter(word => !/^(on|off|animat(ion|ions|ed|e))$/.test(word))
+  const names = words.some(word => /^animat/.test(word))
+  const animation = words.includes('off')
+    ? 'off'
+    : words.includes('on') || words.includes('animated') || words.includes('animate')
+      ? 'on'
+      : names
+        ? 'toggle'
+        : undefined
+
+  return { ...(rest.length > 0 && { variant: rest.join(' ') }), ...(animation && { animation }) }
+}

@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import { makeLook } from './look'
-import { PALETTES, resolveVariant } from './palettes'
+import { PALETTES, parseArgs, resolveVariant } from './palettes'
 import { makeScene } from './scene'
 
 test('Desktop paints every variant, still and animated', () => {
@@ -17,4 +17,14 @@ test('Desktop paints every variant, still and animated', () => {
 test('names resolve', () => {
   expect(resolveVariant(' Alucard ')).toBe('alucard')
   expect(resolveVariant('nosferatu')).toBe(undefined)
+})
+
+test('a variant and the animation switch combine in any order', () => {
+  expect(parseArgs('')).toEqual({})
+  expect(parseArgs('alucard')).toEqual({ variant: 'alucard' })
+  expect(parseArgs('dracula on')).toEqual({ variant: 'dracula', animation: 'on' })
+  expect(parseArgs('dracula animated')).toEqual({ variant: 'dracula', animation: 'on' })
+  expect(parseArgs('animation off alucard')).toEqual({ variant: 'alucard', animation: 'off' })
+  expect(parseArgs('Animation')).toEqual({ animation: 'toggle' })
+  expect(parseArgs('nosferatu on')).toEqual({ variant: 'nosferatu', animation: 'on' })
 })
