@@ -26,5 +26,6 @@ test('a variant and the animation switch combine in any order', () => {
   expect(parseArgs('dracula animated')).toEqual({ variant: 'dracula', animation: 'on' })
   expect(parseArgs('animation off alucard')).toEqual({ variant: 'alucard', animation: 'off' })
   expect(parseArgs('Animation')).toEqual({ animation: 'toggle' })
+  expect(parseArgs('dracula | animation on')).toEqual({ variant: 'dracula', animation: 'on' })
   expect(parseArgs('nosferatu on')).toEqual({ variant: 'nosferatu', animation: 'on' })
 })

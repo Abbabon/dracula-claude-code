@@ -61,7 +61,8 @@ export function resolveVariant(text: string): string | undefined {
  * bare `animation` toggles.
  */
 export function parseArgs(text: string): { variant?: string; animation?: 'on' | 'off' | 'toggle' } {
-  const words = text.trim().toLowerCase().split(/\s+/).filter(word => word !== '')
+  // Punctuation is dropped, so a pasted `dracula | animation on` works too.
+  const words = text.toLowerCase().split(/[^a-z0-9-]+/).filter(word => word !== '')
   const rest = words.filter(word => !/^(on|off|animat(ion|ions|ed|e))$/.test(word))
   const names = words.some(word => /^animat/.test(word))
   const animation = words.includes('off')
