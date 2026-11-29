@@ -1,7 +1,7 @@
 import type { EngineInterface, Register } from 'claude-code'
 
 import { makeLook } from './look'
-import { DEFAULT_VARIANT, PALETTES, parseArgs, resolveVariant } from './palettes'
+import { DEFAULT_VARIANT, PALETTES, parseArgs, resolveVariant, suggest } from './palettes'
 import { makeScene } from './scene'
 
 async function settings($: EngineInterface): Promise<{ variant: string; isAnimated: boolean }> {
@@ -72,6 +72,13 @@ export const register: Register = on => {
     const now = await apply($)
 
     return { text: e.args.trim() === '' ? `Now: ${now}\n${HELP}` : `Now: ${now}` }
+  })
+
+  // Suggests variant names while the person types after `/dracula`.
+  on('prompt.autocomplete', async ($, e, next) => {
+    const { suggestions } = await next(e)
+
+    return { suggestions: [...suggestions, ...suggest(e.text, e.token)] }
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {

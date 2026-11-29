@@ -75,3 +75,19 @@ export function parseArgs(text: string): { variant?: string; animation?: 'on' | 
 
   return { ...(rest.length > 0 && { variant: rest.join(' ') }), ...(animation && { animation }) }
 }
+
+/** Typeahead rows for the word being typed after `/dracula`: variants first, then the switch. */
+export function suggest(text: string, token: string): { text: string; description: string }[] {
+  if (!/^\/dracula\s/.test(text)) {
+    return []
+  }
+  const typed = token.toLowerCase()
+  const rows = [
+    ...Object.entries(PALETTES).map(([id, palette]) => ({ text: id, description: `${palette.label} (${palette.mode})` })),
+    { text: 'animation', description: 'Animated backdrop: follow with on or off' },
+    { text: 'on', description: 'Animation on' },
+    { text: 'off', description: 'Animation off' },
+  ]
+
+  return rows.filter(row => row.text.startsWith(typed) && row.text !== typed)
+}
