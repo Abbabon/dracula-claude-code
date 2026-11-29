@@ -64,7 +64,7 @@ Join thousands of vampires using Dracula Theme around the world 🦇
 
 ## Dracula PRO
 
-Like this? [Dracula PRO](https://draculatheme.com/pro) funds the project.
+[![Dracula PRO](./.github/dracula-pro.png)](https://draculatheme.com/pro)
 
 ## License
 
