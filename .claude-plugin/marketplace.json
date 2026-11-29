@@ -1,0 +1,13 @@
+{
+  "name": "dracula-claude-code",
+  "description": "Dracula and Alucard looks for Claude Code",
+  "owner": {
+    "name": "Abbabon"
+  },
+  "plugins": [
+    {
+      "name": "dracula",
+      "source": "./"
+    }
+  ]
+}
