@@ -1,6 +1,8 @@
-# Dracula for Claude Code (mod)
+# Dracula for [Claude Code](https://claude.com/product/claude-code) (mod)
 
-> Every [Dracula](https://draculatheme.com) flavor for [Claude Code](https://claude.com/product/claude-code) as a mod: classic Dracula and the light Alucard, with an optional animated night-sky backdrop.
+> A dark theme for [Claude Code](https://claude.com/product/claude-code), as a mod: classic Dracula and the light Alucard, switchable from the prompt, with an optional animated night-sky backdrop.
+
+![Screenshot](./screenshot.png)
 
 Claude Code already ships the classic dark Dracula ([dracula/claude-code](https://github.com/dracula/claude-code)). This mod adds Alucard and the animated backdrop, and lets you switch from the prompt.
 
@@ -13,21 +15,11 @@ Claude Code already ships the classic dark Dracula ([dracula/claude-code](https:
 
 ## Install
 
-At the prompt of a terminal session:
-
-```
-/plugin install dracula --marketplace Abbabon/dracula-claude-code
-```
-
-From a shell:
-
 ```bash
 claude plugin install dracula --marketplace Abbabon/dracula-claude-code
 ```
 
-Answer `y` to add the marketplace, then pick a scope (user is the usual one).
-
-In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `Abbabon/dracula-claude-code`, then **Add plugin**.
+Full instructions, including the desktop app, are in [INSTALL.md](./INSTALL.md).
 
 ## Use
 
@@ -51,9 +43,25 @@ claude plugin test .
 
 `hooks/palettes.ts` holds the colors, `hooks/look.ts` turns one into a Claude Code theme, `hooks/scene.ts` draws the backdrop, and `hooks/register.tsx` wires the `/dracula` command. `hooks/make-colors.*` is copied unchanged from Claude Code's plugin-authoring skill.
 
-## Credits
+## Team
 
-Dracula is by [Zeno Rocha](https://github.com/zenorocha) and the Dracula Theme team. This is an unofficial community mod. If you like it, [Dracula PRO](https://draculatheme.com/pro) funds the project.
+This theme is maintained by the following person(s) and a bunch of [awesome contributors](https://github.com/Abbabon/dracula-claude-code/graphs/contributors).
+
+| [![Abbabon](https://github.com/Abbabon.png?size=100)](https://github.com/Abbabon) |
+| --------------------------------------------------------------------------------- |
+| [Abbabon](https://github.com/Abbabon)                                             |
+
+## Community
+
+Join thousands of vampires using Dracula Theme around the world 🦇
+
+- [X (Twitter)](https://x.com/draculatheme) and [Instagram](https://www.instagram.com/draculatheme) - Follow for tips, news, and fun.
+- [Discord](https://draculatheme.com/discord-invite) - Hang out and chat with the rest of the clan.
+- [GitHub Discussions](https://github.com/dracula/dracula-theme/discussions) - Ask questions and discuss issues.
+
+## Dracula PRO
+
+Like this? [Dracula PRO](https://draculatheme.com/pro) funds the project.
 
 ## License
 
