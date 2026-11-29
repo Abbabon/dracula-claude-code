@@ -2,7 +2,9 @@
 
 > A dark theme for [Claude Code](https://claude.com/product/claude-code), as a mod: classic Dracula and the light Alucard, switchable from the prompt, with an optional animated night-sky backdrop.
 
-![Screenshot](./screenshot.png)
+![Dracula](./screenshot.png)
+
+![Alucard](./screenshot/02-alucard.png)
 
 Claude Code already ships the classic dark Dracula ([dracula/claude-code](https://github.com/dracula/claude-code)). This mod adds Alucard and the animated backdrop, and lets you switch from the prompt.
 

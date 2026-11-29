@@ -44,6 +44,15 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // A session started in the background has no window at session.start, and the
+  // look set there is not drawn when one opens later: set it again on attach.
+  on('session.attach', async ($, e, next) => {
+    const attached = await next(e)
+    await apply($)
+
+    return attached
+  })
+
   on('command.run', { command: 'dracula' }, async ($, e) => {
     const args = e.args.trim().toLowerCase()
     const animation = /^animations?\s*(on|off)?$/.exec(args)
